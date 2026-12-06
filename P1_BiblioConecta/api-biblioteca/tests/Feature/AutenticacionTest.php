@@ -45,7 +45,7 @@ class AutenticacionTest extends TestCase
         $this->getJson('/api/reservas')->assertStatus(401);
     }
 
-    /** P10: logout revoca solo el token usado; un segundo sigue valido. */
+       /** P10: logout revoca solo el token usado; un segundo sigue valido. */
     public function test_logout_revoca_solo_el_token_actual(): void
     {
         $this->seed();
@@ -54,10 +54,21 @@ class AutenticacionTest extends TestCase
         $primero = $usuario->createToken('uno')->plainTextToken;
         $segundo = $usuario->createToken('dos')->plainTextToken;
 
+        $this->assertDatabaseCount('personal_access_tokens', 2);
+
         $this->withToken($primero)->postJson('/api/logout')->assertStatus(200);
+
+        // Solo se borro el token usado en el logout.
+        $this->assertDatabaseCount('personal_access_tokens', 1);
+
+        // El guard memoriza al usuario resuelto, asi que hay que vaciarlo
+        // entre peticiones o la siguiente no llegaria a mirar el token.
+        $this->app['auth']->forgetGuards();
 
         // El revocado ya no sirve...
         $this->withToken($primero)->getJson('/api/me')->assertStatus(401);
+
+        $this->app['auth']->forgetGuards();
 
         // ...pero el otro token del mismo usuario si.
         $this->withToken($segundo)->getJson('/api/me')->assertStatus(200);

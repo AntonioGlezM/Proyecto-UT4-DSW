@@ -51,18 +51,32 @@ class ReservaTest extends TestCase
         $this->assertSame(0, $agotado->fresh()->ejemplares_disponibles);
     }
 
-    /** P06: una segunda reserva activa del mismo libro es 409. */
+        /** P06: una segunda reserva activa del mismo libro es 409. */
     public function test_reserva_duplicada_devuelve_409(): void
     {
         $this->seed();
-        $token = $this->tokenDe('ana@example.com');
-        $libro = Libro::where('ejemplares_disponibles', '>', 1)->firstOrFail();
+        $ana   = User::where('email', 'ana@example.com')->firstOrFail();
+        $token = $ana->createToken('test')->plainTextToken;
+
+        // El libro no puede tener ya una reserva activa de Ana: si no,
+        // la duplicada seria la primera peticion y no la segunda.
+        $libro = Libro::where('ejemplares_disponibles', '>', 1)
+            ->whereDoesntHave('reservas', fn ($q) => $q
+                ->where('user_id', $ana->id)
+                ->where('estado', 'activa'))
+            ->firstOrFail();
 
         $this->withToken($token)->postJson('/api/reservas', ['libro_id' => $libro->id])->assertStatus(201);
         $this->withToken($token)->postJson('/api/reservas', ['libro_id' => $libro->id])->assertStatus(409);
+
+        // La segunda no descuenta: solo se fue un ejemplar.
+        $this->assertSame(1, Reserva::where('user_id', $ana->id)
+            ->where('libro_id', $libro->id)
+            ->where('estado', 'activa')
+            ->count());
     }
 
-    /** P07: entrada invalida devuelve 422 sin efectos. */
+        /** P07: entrada invalida devuelve 422 sin efectos. */
     public function test_entrada_invalida_devuelve_422(): void
     {
         $this->seed();
