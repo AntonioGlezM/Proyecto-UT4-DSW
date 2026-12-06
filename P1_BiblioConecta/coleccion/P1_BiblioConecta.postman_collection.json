@@ -1,0 +1,467 @@
+{
+  "info": {
+    "name": "P1 BiblioConecta",
+    "description": "Coleccion de P1: login delegado, catalogo, agenda, panel y reservas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "integradora",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "biblioteca",
+      "value": "http://127.0.0.1:8001"
+    },
+    {
+      "key": "agenda",
+      "value": "http://127.0.0.1:8002"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Publico",
+      "item": [
+        {
+          "name": "Catalogo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/api/catalogo",
+              "host": [
+                "{{integradora}}/api/catalogo"
+              ]
+            },
+            "description": "P01"
+          }
+        },
+        {
+          "name": "Catalogo filtrado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/api/catalogo?categoria=ciencia",
+              "host": [
+                "{{integradora}}/api/catalogo?categoria=ciencia"
+              ]
+            },
+            "description": "P01"
+          }
+        },
+        {
+          "name": "Agenda",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/api/agenda",
+              "host": [
+                "{{integradora}}/api/agenda"
+              ]
+            },
+            "description": "P01"
+          }
+        },
+        {
+          "name": "Agenda filtrada",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/api/agenda?fecha_desde=2027-01-01",
+              "host": [
+                "{{integradora}}/api/agenda?fecha_desde=2027-01-01"
+              ]
+            },
+            "description": "P01"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sesion",
+      "item": [
+        {
+          "name": "1 - Login (guarda el token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/api/login",
+              "host": [
+                "{{integradora}}/api/login"
+              ]
+            },
+            "description": "Delega en Biblioteca. El script guarda access_token en la variable token.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ana@example.com\",\n  \"password\": \"Password123!\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = pm.response.json();",
+                  "if (d.access_token) { pm.collectionVariables.set('token', d.access_token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login invalido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/api/login",
+              "host": [
+                "{{integradora}}/api/login"
+              ]
+            },
+            "description": "P02: 401",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ana@example.com\",\n  \"password\": \"mal\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/api/logout",
+              "host": [
+                "{{integradora}}/api/logout"
+              ]
+            },
+            "description": "P10: revoca el token actual"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Panel",
+      "item": [
+        {
+          "name": "Mi panel",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/api/mi-panel",
+              "host": [
+                "{{integradora}}/api/mi-panel"
+              ]
+            },
+            "description": "P04"
+          }
+        },
+        {
+          "name": "Mi panel sin token",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/api/mi-panel",
+              "host": [
+                "{{integradora}}/api/mi-panel"
+              ]
+            },
+            "description": "P03: 401"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reservas",
+      "item": [
+        {
+          "name": "Crear reserva",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/api/reservas",
+              "host": [
+                "{{integradora}}/api/reservas"
+              ]
+            },
+            "description": "P05: 201",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"libro_id\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Reserva duplicada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/api/reservas",
+              "host": [
+                "{{integradora}}/api/reservas"
+              ]
+            },
+            "description": "P06: 409",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"libro_id\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Reserva de libro agotado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/api/reservas",
+              "host": [
+                "{{integradora}}/api/reservas"
+              ]
+            },
+            "description": "P06: 409",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"libro_id\": 8\n}"
+            }
+          }
+        },
+        {
+          "name": "Reserva invalida",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/api/reservas",
+              "host": [
+                "{{integradora}}/api/reservas"
+              ]
+            },
+            "description": "P07: 422",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "Cancelar reserva",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/api/reservas/1/cancelar",
+              "host": [
+                "{{integradora}}/api/reservas/1/cancelar"
+              ]
+            },
+            "description": "P09"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Directo a los servicios",
+      "item": [
+        {
+          "name": "Biblioteca - libros",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{biblioteca}}/api/libros",
+              "host": [
+                "{{biblioteca}}/api/libros"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Biblioteca - me",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{biblioteca}}/api/me",
+              "host": [
+                "{{biblioteca}}/api/me"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Agenda - actividades",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{agenda}}/api/actividades",
+              "host": [
+                "{{agenda}}/api/actividades"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    }
+  ]
+}
