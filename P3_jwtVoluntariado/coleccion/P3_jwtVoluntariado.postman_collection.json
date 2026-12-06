@@ -1,0 +1,1021 @@
+{
+  "info": {
+    "name": "P3 jwtVoluntariado",
+    "description": "UT4 DSW. JWT firmado entre dos APIs Laravel. Los logins guardan el token en variables de coleccion.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "integradora",
+      "value": "http://127.0.0.1:8000/api"
+    },
+    {
+      "key": "voluntariado",
+      "value": "http://127.0.0.1:8001/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "token_bruno",
+      "value": ""
+    },
+    {
+      "key": "token_gestor",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Publico",
+      "item": [
+        {
+          "name": "Actividades",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/actividades",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "actividades"
+              ],
+              "query": []
+            },
+            "description": "P01. 200 sin JWT."
+          },
+          "response": []
+        },
+        {
+          "name": "Actividades abiertas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/actividades?estado=abierta",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "actividades"
+              ],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "abierta"
+                }
+              ]
+            },
+            "description": "P01. Filtro por estado."
+          },
+          "response": []
+        },
+        {
+          "name": "Actividades desde febrero",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/actividades?fecha_desde=2027-02-01",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "actividades"
+              ],
+              "query": [
+                {
+                  "key": "fecha_desde",
+                  "value": "2027-02-01"
+                }
+              ]
+            },
+            "description": "P01. Filtro por fecha."
+          },
+          "response": []
+        },
+        {
+          "name": "Detalle de actividad",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/actividades/1",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "actividades",
+                "1"
+              ],
+              "query": []
+            },
+            "description": "P01."
+          },
+          "response": []
+        },
+        {
+          "name": "Actividad inexistente",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/actividades/9999",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "actividades",
+                "9999"
+              ],
+              "query": []
+            },
+            "description": "P01. 404."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 Login",
+      "item": [
+        {
+          "name": "Login Ana (usuario)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/login",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "login"
+              ],
+              "query": []
+            },
+            "description": "P02. Guarda el JWT en la variable token.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ana@example.com\",\n  \"password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = pm.response.json();",
+                  "if (d.access_token) { pm.collectionVariables.set('token', d.access_token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login Bruno (usuario)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/login",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "login"
+              ],
+              "query": []
+            },
+            "description": "P09. Segundo usuario, para probar el acceso ajeno.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"bruno@example.com\",\n  \"password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = pm.response.json();",
+                  "if (d.access_token) { pm.collectionVariables.set('token_bruno', d.access_token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login Carla (gestor)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/login",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "login"
+              ],
+              "query": []
+            },
+            "description": "P11. Usuario con rol de gestor.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"carla@example.com\",\n  \"password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = pm.response.json();",
+                  "if (d.access_token) { pm.collectionVariables.set('token_gestor', d.access_token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login invalido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/login",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "login"
+              ],
+              "query": []
+            },
+            "description": "P02. 401.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ana@example.com\",\n  \"password\": \"incorrecta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login mal formado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/login",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "login"
+              ],
+              "query": []
+            },
+            "description": "P12. 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"no-es-correo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 Acceso protegido",
+      "item": [
+        {
+          "name": "Mi perfil sin token",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/mi-perfil",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "mi-perfil"
+              ],
+              "query": []
+            },
+            "description": "P03. 401 sin datos privados."
+          },
+          "response": []
+        },
+        {
+          "name": "Mi perfil",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/mi-perfil",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "mi-perfil"
+              ],
+              "query": []
+            },
+            "description": "P03. 200 con identidad y claims del token."
+          },
+          "response": []
+        },
+        {
+          "name": "Mis actividades",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/mis-actividades",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "mis-actividades"
+              ],
+              "query": []
+            },
+            "description": "P03. Solo las inscripciones propias."
+          },
+          "response": []
+        },
+        {
+          "name": "Mi perfil con token inventado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/mi-perfil",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "mi-perfil"
+              ],
+              "query": []
+            },
+            "description": "P04. Pon a mano un Bearer manipulado: 401. Para tokens de ensayo reproducibles usa php artisan jwt:ensayo en api-voluntariado."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 Inscripciones",
+      "item": [
+        {
+          "name": "Inscribirse",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/inscripciones",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "inscripciones"
+              ],
+              "query": []
+            },
+            "description": "P07. 201 y una plaza menos.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"oportunidad_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Inscribirse otra vez",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/inscripciones",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "inscripciones"
+              ],
+              "query": []
+            },
+            "description": "P08. 409 duplicada.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"oportunidad_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Oportunidad sin plazas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/inscripciones",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "inscripciones"
+              ],
+              "query": []
+            },
+            "description": "P08. 409 sin plazas.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"oportunidad_id\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Inscripcion invalida",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/inscripciones",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "inscripciones"
+              ],
+              "query": []
+            },
+            "description": "P12. 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancelar siendo otro usuario",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_bruno}}"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/inscripciones/1/cancelar",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "inscripciones",
+                "1",
+                "cancelar"
+              ],
+              "query": []
+            },
+            "description": "P09. 404: no se confirma que exista."
+          },
+          "response": []
+        },
+        {
+          "name": "Cancelar la propia",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/inscripciones/1/cancelar",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "inscripciones",
+                "1",
+                "cancelar"
+              ],
+              "query": []
+            },
+            "description": "P09. 200 y la plaza vuelve."
+          },
+          "response": []
+        },
+        {
+          "name": "Cancelar otra vez",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/inscripciones/1/cancelar",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "inscripciones",
+                "1",
+                "cancelar"
+              ],
+              "query": []
+            },
+            "description": "P09. 409: no duplica la plaza."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05 Rol de gestor",
+      "item": [
+        {
+          "name": "Crear actividad como usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/actividades",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "actividades"
+              ],
+              "query": []
+            },
+            "description": "P10. 403.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Recogida de ropa de abrigo\",\n  \"descripcion\": \"Clasificacion y reparto de ropa donada.\",\n  \"fecha\": \"2027-03-01\",\n  \"lugar\": \"Nave municipal\",\n  \"plazas_disponibles\": 10,\n  \"estado\": \"abierta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear actividad con rol en el cuerpo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/actividades",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "actividades"
+              ],
+              "query": []
+            },
+            "description": "P10. 403: el rol se lee de la base de datos.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rol\": \"gestor\",\n  \"titulo\": \"Intento de escalada de privilegios\",\n  \"descripcion\": \"El rol del cuerpo no se tiene en cuenta.\",\n  \"fecha\": \"2027-03-01\",\n  \"lugar\": \"Nave municipal\",\n  \"plazas_disponibles\": 10,\n  \"estado\": \"abierta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear actividad como gestor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_gestor}}"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/actividades",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "actividades"
+              ],
+              "query": []
+            },
+            "description": "P11. 201.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Recogida de ropa de abrigo\",\n  \"descripcion\": \"Clasificacion y reparto de ropa donada.\",\n  \"fecha\": \"2027-03-01\",\n  \"lugar\": \"Nave municipal\",\n  \"plazas_disponibles\": 10,\n  \"estado\": \"abierta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Comprobar que aparece",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/actividades",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "actividades"
+              ],
+              "query": []
+            },
+            "description": "P11. La nueva sale en la consulta publica."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "06 Servicio directo",
+      "item": [
+        {
+          "name": "Login directo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{voluntariado}}/auth/login",
+              "host": [
+                "{{voluntariado}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "description": "El mismo login, sin pasar por la integradora.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ana@example.com\",\n  \"password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = pm.response.json();",
+                  "if (d.access_token) { pm.collectionVariables.set('token', d.access_token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Oportunidades directas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{voluntariado}}/oportunidades",
+              "host": [
+                "{{voluntariado}}"
+              ],
+              "path": [
+                "oportunidades"
+              ],
+              "query": []
+            },
+            "description": "Publico."
+          },
+          "response": []
+        },
+        {
+          "name": "Me directo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{voluntariado}}/me",
+              "host": [
+                "{{voluntariado}}"
+              ],
+              "path": [
+                "me"
+              ],
+              "query": []
+            },
+            "description": "Identidad y claims, para contrastar con la integradora."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
