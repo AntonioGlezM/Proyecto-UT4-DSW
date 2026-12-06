@@ -26,6 +26,14 @@ return Application::configure(basePath: dirname(__DIR__))
                 return null;
             }
 
+            // Respuestas ya construidas por el propio framework: el 429 del
+            // limite de peticiones y los 422 de validacion viajan dentro de
+            // una excepcion, pero no son errores internos. Se dejan pasar.
+            if ($e instanceof Illuminate\Http\Exceptions\HttpResponseException
+                || $e instanceof Illuminate\Validation\ValidationException) {
+                return null;
+            }
+
             if ($e instanceof Symfony\Component\HttpKernel\Exception\HttpExceptionInterface) {
                 return response()->json(
                     ['message' => $e->getMessage() ?: 'Peticion no valida.'],

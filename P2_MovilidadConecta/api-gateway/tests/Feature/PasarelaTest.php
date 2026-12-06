@@ -187,6 +187,23 @@ class PasarelaTest extends TestCase
         Http::assertSent(fn ($p) => ! $p->hasHeader('Authorization') && ! $p->hasHeader('Cookie'));
     }
 
+    /** P11: el limite de peticiones es configurable y responde 429. */
+    public function test_limite_de_peticiones_devuelve_429(): void
+    {
+        Http::fake([$this->url('rutas', 'rutas*') => Http::response(['data' => []], 200)]);
+
+        config(['destinos.limite.peticiones' => 3, 'destinos.limite.minutos' => 1]);
+
+        for ($i = 0; $i < 3; $i++) {
+            $this->getJson('/api/rutas')->assertStatus(200);
+        }
+
+        // La cuarta se pasa del limite: 429 en JSON, no un error interno.ss
+        $this->getJson('/api/rutas')
+            ->assertStatus(429)
+            ->assertJsonPath('message', 'Demasiadas peticiones a la pasarela.');
+    }
+
     /** /api/health responde sin consultar a nadie. */
     public function test_health_no_consulta_backends(): void
     {
