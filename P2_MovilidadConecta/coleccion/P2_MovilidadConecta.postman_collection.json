@@ -1,0 +1,1000 @@
+{
+  "info": {
+    "name": "P2 MovilidadConecta",
+    "description": "UT4 DSW. Pasarela propia en Laravel y API integradora. Las variables gateway e integradora apuntan a 8001 y 8000.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "gateway",
+      "value": "http://127.0.0.1:8001/api"
+    },
+    {
+      "key": "integradora",
+      "value": "http://127.0.0.1:8000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Pasarela - consultas",
+      "item": [
+        {
+          "name": "Rutas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/rutas",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "rutas"
+              ],
+              "query": []
+            },
+            "description": "P01. 5 rutas."
+          },
+          "response": []
+        },
+        {
+          "name": "Rutas por zona",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/rutas?zona=norte",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "rutas"
+              ],
+              "query": [
+                {
+                  "key": "zona",
+                  "value": "norte"
+                }
+              ]
+            },
+            "description": "P02. Filtro conservado."
+          },
+          "response": []
+        },
+        {
+          "name": "Ruta por id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/rutas/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "rutas",
+                "1"
+              ],
+              "query": []
+            },
+            "description": "P02. Identificador conservado."
+          },
+          "response": []
+        },
+        {
+          "name": "Ruta inexistente",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/rutas/999",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "rutas",
+                "999"
+              ],
+              "query": []
+            },
+            "description": "P02. 404 del backend trasladado."
+          },
+          "response": []
+        },
+        {
+          "name": "Paradas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/paradas",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "paradas"
+              ],
+              "query": []
+            },
+            "description": "P01. 8 paradas."
+          },
+          "response": []
+        },
+        {
+          "name": "Paradas de una ruta",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/paradas?ruta_id=1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "paradas"
+              ],
+              "query": [
+                {
+                  "key": "ruta_id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "P02. Incluye las compartidas."
+          },
+          "response": []
+        },
+        {
+          "name": "Parada por id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/paradas/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "paradas",
+                "1"
+              ],
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Incidencias",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/incidencias",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "incidencias"
+              ],
+              "query": []
+            },
+            "description": "P01. 6 incidencias."
+          },
+          "response": []
+        },
+        {
+          "name": "Incidencias activas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/incidencias?estado=activa",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "incidencias"
+              ],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "activa"
+                }
+              ]
+            },
+            "description": "P02."
+          },
+          "response": []
+        },
+        {
+          "name": "Incidencias de una ruta",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/incidencias?ruta_id=1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "incidencias"
+              ],
+              "query": [
+                {
+                  "key": "ruta_id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Incidencia por id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/incidencias/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "incidencias",
+                "1"
+              ],
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 Pasarela - escritura",
+      "item": [
+        {
+          "name": "Crear incidencia",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/incidencias",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "incidencias"
+              ],
+              "query": []
+            },
+            "description": "P03. 201 con el cuerpo conservado.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ruta_id\": 2,\n  \"descripcion\": \"Prueba desde la pasarela\",\n  \"estado\": \"activa\",\n  \"fecha\": \"2026-12-06\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar incidencia",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/incidencias/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "incidencias",
+                "1"
+              ],
+              "query": []
+            },
+            "description": "P03. 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"resuelta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear incidencia invalida",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/incidencias",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "incidencias"
+              ],
+              "query": []
+            },
+            "description": "P04. 422 del backend trasladado.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ruta_id\": 1,\n  \"descripcion\": \"x\",\n  \"estado\": \"inventado\",\n  \"fecha\": \"no-es-fecha\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 Pasarela - rechazos",
+      "item": [
+        {
+          "name": "Recurso no registrado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/vehiculos",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "vehiculos"
+              ],
+              "query": []
+            },
+            "description": "P05. 404 sin peticion saliente."
+          },
+          "response": []
+        },
+        {
+          "name": "Metodo no permitido (POST rutas)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/rutas",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "rutas"
+              ],
+              "query": []
+            },
+            "description": "P05. 405 sin peticion saliente.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"L9\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Metodo no permitido (PATCH paradas)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/paradas/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "paradas",
+                "1"
+              ],
+              "query": []
+            },
+            "description": "P05. 405.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"zona\": \"norte\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mayusculas fuera de patron",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/RUTAS",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "RUTAS"
+              ],
+              "query": []
+            },
+            "description": "P06. 404: el recurso solo admite minusculas."
+          },
+          "response": []
+        },
+        {
+          "name": "Identificador no numerico",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/rutas/abc",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "rutas",
+                "abc"
+              ],
+              "query": []
+            },
+            "description": "P06. 404."
+          },
+          "response": []
+        },
+        {
+          "name": "Segmentos de mas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/rutas/1/extra",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "rutas",
+                "1",
+                "extra"
+              ],
+              "query": []
+            },
+            "description": "P06. 404."
+          },
+          "response": []
+        },
+        {
+          "name": "Parametro de destino ajeno",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/rutas?zona=norte&url=http://destino-ajeno.test",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "rutas"
+              ],
+              "query": [
+                {
+                  "key": "zona",
+                  "value": "norte"
+                },
+                {
+                  "key": "url",
+                  "value": "http://destino-ajeno.test"
+                }
+              ]
+            },
+            "description": "P06. 200, pero el parametro url se descarta: solo viaja zona."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 Pasarela - estado",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/health",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "health"
+              ],
+              "query": []
+            },
+            "description": "Estado propio, sin consultar a los backends."
+          },
+          "response": []
+        },
+        {
+          "name": "Estado de servicios",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/servicios/estado",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "servicios",
+                "estado"
+              ],
+              "query": []
+            },
+            "description": "P12. Sondeo real de los tres backends."
+          },
+          "response": []
+        },
+        {
+          "name": "Correlacion propia",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "prueba-correlacion-123"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/rutas",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "rutas"
+              ],
+              "query": []
+            },
+            "description": "P12. El identificador viaja al backend y vuelve en la respuesta."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05 Integradora",
+      "item": [
+        {
+          "name": "Movilidad",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/movilidad",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "movilidad"
+              ],
+              "query": []
+            },
+            "description": "P07. Los tres servicios combinados."
+          },
+          "response": []
+        },
+        {
+          "name": "Movilidad por zona",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/movilidad?zona=norte",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "movilidad"
+              ],
+              "query": [
+                {
+                  "key": "zona",
+                  "value": "norte"
+                }
+              ]
+            },
+            "description": "P07. Incidencias recortadas a las rutas de la zona."
+          },
+          "response": []
+        },
+        {
+          "name": "Detalle de ruta",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/rutas/1/detalle",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "rutas",
+                "1",
+                "detalle"
+              ],
+              "query": []
+            },
+            "description": "P07. Secuencial: las tres fuentes una detras de otra."
+          },
+          "response": []
+        },
+        {
+          "name": "Detalle de ruta concurrente",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/rutas/1/detalle?concurrente=1",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "rutas",
+                "1",
+                "detalle"
+              ],
+              "query": [
+                {
+                  "key": "concurrente",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "P13. Mismas fuentes con Http::pool()."
+          },
+          "response": []
+        },
+        {
+          "name": "Detalle de ruta inexistente",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/rutas/999/detalle",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "rutas",
+                "999",
+                "detalle"
+              ],
+              "query": []
+            },
+            "description": "404: la ruta es la fuente principal."
+          },
+          "response": []
+        },
+        {
+          "name": "Incidencias activas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/incidencias-activas",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "incidencias-activas"
+              ],
+              "query": []
+            },
+            "description": "P07."
+          },
+          "response": []
+        },
+        {
+          "name": "Crear incidencia",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/incidencias",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "incidencias"
+              ],
+              "query": []
+            },
+            "description": "P03. Valida que la ruta existe y delega.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ruta_id\": 1,\n  \"descripcion\": \"Incidencia creada desde la integradora\",\n  \"estado\": \"activa\",\n  \"fecha\": \"2026-12-06\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear incidencia con ruta inexistente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/incidencias",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "incidencias"
+              ],
+              "query": []
+            },
+            "description": "P04. 422: la ruta no existe y no se crea nada.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ruta_id\": 999,\n  \"descripcion\": \"Ruta que no existe\",\n  \"estado\": \"activa\",\n  \"fecha\": \"2026-12-06\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar incidencia",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{integradora}}/incidencias/1",
+              "host": [
+                "{{integradora}}"
+              ],
+              "path": [
+                "incidencias",
+                "1"
+              ],
+              "query": []
+            },
+            "description": "P03. Delegada.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"resuelta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
