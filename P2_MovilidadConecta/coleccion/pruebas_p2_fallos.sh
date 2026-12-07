@@ -134,9 +134,14 @@ echo "  P10.3  detalle de ruta       -> $e   (esperado 503)"
 echo
 echo "  Comprobacion de que no hay via alternativa: la integradora no tiene"
 echo "  ninguna URL de backend en su configuracion."
-grep -rn "8002\|8003\|8004" ../api-integradora/config ../api-integradora/app 2>/dev/null \
-    && echo "  ATENCION: aparece una URL de backend donde no deberia." \
-    || echo "  OK: ni rastro de los puertos 8002, 8003 ni 8004."
+if grep -rnE "https?://[^\"']*:(8002|8003|8004)" \
+        ../api-integradora/config ../api-integradora/app 2>/dev/null; then
+    echo "  ATENCION: aparece una URL de backend donde no deberia."
+else
+    echo "  OK: ninguna URL de Rutas, Paradas ni Incidencias en la integradora."
+    echo "  El unico destino configurado es la pasarela:"
+    grep -n "GATEWAY_URL" ../api-integradora/config/servicios.php
+fi
 
 pausa "Vuelve a arrancar api-gateway:  php artisan serve --port=8001"
 

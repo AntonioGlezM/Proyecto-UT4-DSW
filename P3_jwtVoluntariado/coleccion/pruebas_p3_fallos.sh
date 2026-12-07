@@ -59,9 +59,16 @@ echo "         mensaje: $(campo message)"
 echo
 echo "  Sin el servicio emisor no hay forma de validar nada: la integradora"
 echo "  no tiene la clave de firma. Comprobacion:"
-grep -rn "JWT_SECRET\|jwt.clave" ../api-integradora/config ../api-integradora/app 2>/dev/null \
-    && echo "  ATENCION: aparece la clave donde no deberia." \
-    || echo "  OK: ni rastro de la clave de firma en la integradora."
+if grep -rnE "env\(\s*['\"]JWT_SECRET|config\(\s*['\"]jwt\." \
+        ../api-integradora/config ../api-integradora/app 2>/dev/null; then
+    echo "  ATENCION: la integradora lee la clave de firma."
+elif grep -qE "^JWT_SECRET=.+" ../api-integradora/.env 2>/dev/null; then
+    echo "  ATENCION: hay un JWT_SECRET con valor en el .env de la integradora."
+else
+    echo "  OK: la integradora no lee ninguna clave de firma ni la tiene en su .env."
+    echo "  Su unica configuracion de servicio es la URL de Voluntariado:"
+    grep -n "VOLUNTARIADO_URL" ../api-integradora/config/servicios.php
+fi
 
 pausa "Vuelve a arrancar api-voluntariado:  php artisan serve --port=8001"
 

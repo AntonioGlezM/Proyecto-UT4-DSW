@@ -68,11 +68,13 @@ class ExperimentoPool extends Command
         }
 
         $this->line('');
-        $this->line('  Nota: php artisan serve usa el servidor embebido de PHP, que atiende');
-        $this->line('  las peticiones de una en una. Con un solo trabajador, Http::pool() no');
-        $this->line('  puede solapar nada y hasta puede salir peor por el coste del multiplexado.');
-        $this->line('  Para contrastarlo, repite el experimento arrancando los backends asi:');
-        $this->line('      PHP_CLI_SERVER_WORKERS=4 php artisan serve --port=8002');
+         $this->line('  Nota: php artisan serve usa el servidor embebido de PHP, que con un');
+        $this->line('  solo trabajador atiende las peticiones de una en una. El cuello de');
+        $this->line('  botella es la pasarela, que es quien recibe las tres a la vez: con un');
+        $this->line('  trabajador las encola y Http::pool() no puede solapar nada, e incluso');
+        $this->line('  sale peor por el coste del multiplexado.');
+        $this->line('  Para contrastarlo, arranca la pasarela y los tres backends asi:');
+        $this->line('      PHP_CLI_SERVER_WORKERS=4 php artisan serve');
         $this->line('');
 
         return self::SUCCESS;
